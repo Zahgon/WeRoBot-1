@@ -43,9 +43,7 @@ def cached_property(method):
 
     @wraps(method)
     def wrapped_func(self, *args, **kwargs):
-        if not hasattr(self, prop_name):
-            setattr(self, prop_name, method(self, *args, **kwargs))
-        return getattr(self, prop_name)
+        pass
 
     return property(wrapped_func)
 

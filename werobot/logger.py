@@ -56,23 +56,4 @@ class _LogFormatter(logging.Formatter):
             self._normal = str(curses.tigetstr("sgr0"), "ascii")
 
     def format(self, record):
-        try:
-            record.message = record.getMessage()
-        except Exception as e:
-            record.message = "Bad message (%r): %r" % (e, record.__dict__)
-        record.asctime = time.strftime(
-            "%y%m%d %H:%M:%S", self.converter(record.created)
-        )
-        prefix = '[%(levelname)1.1s %(asctime)s %(module)s:%(lineno)d]' % record.__dict__
-        if self._color:
-            prefix = (
-                self._colors.get(record.levelno, self._normal) + prefix +
-                self._normal
-            )
-        formatted = prefix + " " + record.message
-        if record.exc_info:
-            if not record.exc_text:
-                record.exc_text = self.formatException(record.exc_info)
-        if record.exc_text:
-            formatted = formatted.rstrip() + "\n" + record.exc_text
-        return formatted.replace("\n", "\n    ")
+        pass
